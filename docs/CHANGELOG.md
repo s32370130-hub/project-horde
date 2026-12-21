@@ -1,0 +1,23 @@
+# Changelog
+## 2026-12-22: Phase 2 foundation (awaiting phone test)
+- Approved: Phase 2 start, Phaser 4, TypeScript. Test phone: Redmi Note 13.
+- Phaser 4.3.0, Vite 8.4.5, TypeScript 7.1.2, Vitest 5.1.2.
+- Screen scaling, Boot/Preload/Menu/Game/HUD/Pause scenes, floating joystick, WASD/arrows, Esc, auto-pause, FPS readout.
+- The box and grid are test stand-ins, not artwork.
+- GitHub Pages workflow added.
+- Checked: 5 automated tests, build, and a simulated phone in desktop Chrome. NOT yet checked on a real phone.
+- Known: the game download is about 415 KB compressed, almost all Phaser.
+
+## 2026-12-22: Decisions approved
+- Lanternfall theme, beacons, 15-minute stage, 5+5 slots, Phaser 4 (replaces Phaser 3), code-made pixel art, portrait first.
+- Title and lore still open.
+
+## 2026-12-22: Planning v0.1
+- Added the nine planning documents (drafts awaiting approval).
+- No game code.
+
+## Notes on the two skill packs supplied
+Read in part; nothing installed or run.
+- Useful: the quality bar, roguelite and action-combat guides, art standard (first pack); top-down arena and performance checklists (Phaser pack).
+- Not needed: the Three.js (3D) skills.
+- Asset generators in the Phaser pack expect paid API keys (OpenAI, Gemini, ElevenLabs, Tripo); not used unless you choose to.

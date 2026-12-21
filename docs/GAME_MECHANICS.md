@@ -1,0 +1,42 @@
+# Game Mechanics (v0.2)
+These are OUR rules (proposed), not claims about the reference. All numbers are starting points kept in config files and tuned by testing.
+
+## Stats
+Health 100, move speed 100%, damage, cooldown, area, projectile speed, duration, amount, pickup range, luck, armor, XP gain.
+
+## Damage
+`final = max(1, round(base x level bonus x damage stat) - armor)`
+Critical hits: off unless you approve them.
+After being hit: 0.5 s of invulnerability, a flash and a small shake. Contact damage is checked per enemy.
+Knockback: per weapon; heavy enemies resist, bosses ignore it.
+
+## Weapons
+Fire automatically on their own timer. Max level 8. Each level changes one clear thing (damage, amount, area, cooldown).
+Cooldown reduction is capped at 60%.
+
+## Passives
+Max level 5, one stat each.
+
+## Experience (proposed curve)
+Next level cost = `5 + 8 x (level - 1)`, tuned so a 15-minute run reaches about level 40. To be checked with test runs.
+Gems: three values/colours. Above 250 gems on the ground, new XP merges into one large gem.
+
+## Upgrade offers
+Weighted random, no duplicates. Owned items weighted x2. Never offer maxed items or new items when slots are full. Nothing left: heal or currency.
+
+## Evolution
+Weapon at level 8 + its paired passive (any level) + a chest opened after minute 7. The weapon transforms in its slot. The pause menu shows known recipes.
+
+## Stage schedule (15 minutes)
+| Time | Event |
+|---|---|
+| 0-3 | Swarmers, walkers |
+| 3 | Elite |
+| 4-7 | Brutes join; first encircling swarm |
+| 7 | Elite; chests can now evolve |
+| 8-11 | Spitters; rush events; calm minute before 11 |
+| 11 | Elite |
+| 12-14 | Peak density |
+| 15 | Horde clears; boss. Beat it to win |
+
+Live enemy cap: start at 200 on phones, raise only if the frame rate holds. Off-screen enemies that fall far behind are moved to the screen edge. New spawns appear just outside the view.
