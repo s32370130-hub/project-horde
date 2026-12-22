@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { PLAYER, STRESS } from '../config/balance';
+import { Build } from '../entities/build';
 import { Experience } from '../entities/experience';
 import { GemField } from '../entities/gems';
 import { PlayerState } from '../entities/playerState';
@@ -19,6 +20,8 @@ export class GameScene extends Phaser.Scene {
   /** Seconds survived; does not advance while paused. */
   elapsed = 0;
   experience!: Experience;
+  build!: Build;
+  random!: () => number;
   kills = 0;
   stress = false;
   private weapon!: Weapon;
@@ -36,7 +39,9 @@ export class GameScene extends Phaser.Scene {
     this.player = new PlayerState();
     this.experience = new Experience();
     this.kills = 0;
-    this.weapon = new Weapon();
+    this.build = new Build();
+    this.random = createRandom(Date.now() ^ 0x5eed);
+    this.weapon = new Weapon(this.build);
     this.gems = new GemField();
     // The floor stays on screen and scrolls its pattern, so the world never ends.
     this.floor = this.add.tileSprite(0, 0, 1, 1, 'floor', 0).setOrigin(0).setScrollFactor(0).setDepth(-1e9);
@@ -129,6 +134,10 @@ export class GameScene extends Phaser.Scene {
       this.scene.stop('HUD');
       audio.play('death');
       this.scene.start('Results', { seconds: this.elapsed, level: this.experience.level, kills: this.kills });
+    } else if (!this.stress && this.experience.level - 1 > this.build.choicesMade) {
+      this.scene.pause();
+      this.scene.run('LevelUp');
+      this.scene.bringToTop('LevelUp');
     }
   }
 }

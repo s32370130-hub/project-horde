@@ -7,6 +7,7 @@ import { watchScreenSize } from './managers/scaleManager';
 import { BootScene } from './scenes/BootScene';
 import { GameScene } from './scenes/GameScene';
 import { HudScene } from './scenes/HudScene';
+import { LevelUpScene } from './scenes/LevelUpScene';
 import { MenuScene } from './scenes/MenuScene';
 import { PauseScene } from './scenes/PauseScene';
 import { PreloadScene } from './scenes/PreloadScene';
@@ -22,7 +23,7 @@ const game = new Phaser.Game({
   // Sounds are synthesised by our own audio manager.
   audio: { noAudio: true },
   scale: { mode: Phaser.Scale.NONE, width: 360, height: 640 },
-  scene: [BootScene, PreloadScene, MenuScene, GameScene, HudScene, PauseScene, ArtScene, ResultsScene],
+  scene: [BootScene, PreloadScene, MenuScene, GameScene, HudScene, PauseScene, ArtScene, ResultsScene, LevelUpScene],
 });
 
 game.events.once(Phaser.Core.Events.READY, () => {

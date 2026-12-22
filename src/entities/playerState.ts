@@ -14,6 +14,10 @@ export class PlayerState {
     this.invulnerable = Math.max(0, this.invulnerable - seconds);
   }
 
+  heal(amount: number): void {
+    this.health = Math.min(PLAYER.health, this.health + amount);
+  }
+
   /** Returns true if the hit counted. */
   hit(damage: number): boolean {
     if (this.dead || this.invulnerable > 0) return false;

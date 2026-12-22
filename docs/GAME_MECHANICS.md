@@ -23,6 +23,11 @@ Max level 5, one stat each.
 Next level cost = `5 + 8 x (level - 1)`, tuned so a 15-minute run reaches about level 40. To be checked with test runs.
 Gems: three values/colours. Above 250 gems on the ground, new XP merges into one large gem.
 
+## Working names and rules approved 2026-12-22
+Pairs: Cold Spark + Quick Match, Wick Blade + Bright Oil, Moth Lamps + Long Wick, Bell Glow + Wide Glass.
+Chest: one free upgrade, or an evolution if ready.
+Beacons: at minutes 5 and 10; stand 4 seconds; pushes enemies back, pulls in all gems, heals 30.
+
 ## Upgrade offers
 Weighted random, no duplicates. Owned items weighted x2. Never offer maxed items or new items when slots are full. Nothing left: heal or currency.
 

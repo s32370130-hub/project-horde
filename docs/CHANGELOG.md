@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-22: Phase 4 step 1, level-up cards (awaiting phone test)
+- Approved: Phase 4 plan, item names, chest and beacon rules (see Game Mechanics).
+- Three cards on level up, one reroll per run, Cold Spark to level 8, Bright Oil, Quick Match, Wide Glass (levels 1-5). Owned items twice as likely; "Rest" heals when nothing is left.
+- Long Wick (duration) arrives with Moth Lamps in step 2; it would have no effect yet.
+
 ## 2026-12-22: Phase 3 complete
 - Stress test and new enemy damage passed on the Redmi Note 13 (tester: "all good"; lowest FPS figure not reported).
 

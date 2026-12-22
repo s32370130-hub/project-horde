@@ -34,6 +34,11 @@ Passed on 2026-12-22 (reported by the tester).
 - [x] Stress test run for one minute: FPS near 60, never below 45
 - [x] Enemy damage feels right in normal play
 
+## Phase 4 step 1 on the Redmi Note 13
+- [ ] Level up stops the game and shows readable cards
+- [ ] A chosen upgrade is noticeable; reroll works once per run
+- [ ] No card gets picked by accident while steering
+
 ## Controls and screens
 - [ ] Joystick works with either thumb, releases cleanly
 - [ ] Keyboard works

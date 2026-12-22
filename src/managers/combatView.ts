@@ -51,7 +51,7 @@ export class CombatView {
         return;
       }
       if (!sprite.visible) sprite.setVisible(true).play('bolt');
-      sprite.setPosition(bolt.x, bolt.y).setRotation(Math.atan2(bolt.vy, bolt.vx));
+      sprite.setScale(bolt.area).setPosition(bolt.x, bolt.y).setRotation(Math.atan2(bolt.vy, bolt.vx));
     });
     gems.forEach((gem, i) => {
       const image = this.gems[i];
