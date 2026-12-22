@@ -1,17 +1,28 @@
 import Phaser from 'phaser';
 import { PLAYER } from '../config/balance';
+import { Experience } from '../entities/experience';
+import { GemField } from '../entities/gems';
 import { PlayerState } from '../entities/playerState';
+import { Weapon } from '../entities/weapon';
+import { audio } from '../managers/audioManager';
+import { CombatView } from '../managers/combatView';
 import { EnemyManager } from '../managers/enemyManager';
 import { InputManager } from '../managers/inputManager';
 import { pauseGame } from '../managers/pauseManager';
 import { onResize } from '../ui/layout';
 import { createRandom } from '../utils/random';
+import { settings } from '../utils/settings';
 
 export class GameScene extends Phaser.Scene {
   player!: PlayerState;
   enemies!: EnemyManager;
   /** Seconds survived; does not advance while paused. */
   elapsed = 0;
+  experience!: Experience;
+  kills = 0;
+  private weapon!: Weapon;
+  private gems!: GemField;
+  private view!: CombatView;
   private controls!: InputManager;
   private sprite!: Phaser.GameObjects.Sprite;
   private floor!: Phaser.GameObjects.TileSprite;
@@ -21,10 +32,15 @@ export class GameScene extends Phaser.Scene {
   create(): void {
     this.elapsed = 0;
     this.player = new PlayerState();
+    this.experience = new Experience();
+    this.kills = 0;
+    this.weapon = new Weapon();
+    this.gems = new GemField();
     // The floor stays on screen and scrolls its pattern, so the world never ends.
     this.floor = this.add.tileSprite(0, 0, 1, 1, 'floor', 0).setOrigin(0).setScrollFactor(0).setDepth(-1e9);
     this.sprite = this.add.sprite(0, 0, 'player', 0);
     this.enemies = new EnemyManager(this, createRandom(Date.now()));
+    this.view = new CombatView(this);
     this.controls = new InputManager(this);
     this.cameras.main.startFollow(this.sprite, true);
 
@@ -62,10 +78,25 @@ export class GameScene extends Phaser.Scene {
     const { width, height } = this.scale;
     const damage = this.enemies.horde.step(seconds, this.elapsed, player.x, player.y, PLAYER.radius, width / 2, height / 2);
     if (damage > 0 && player.hit(damage)) {
-      this.cameras.main.shake(120, 0.006);
+      audio.play('hurt');
+      if (settings.shake) this.cameras.main.shake(120, 0.006);
       this.sprite.setTint(0xff6060);
       this.time.delayedCall(120, () => this.sprite.clearTint());
     }
+
+    const horde = this.enemies.horde;
+    const shot = this.weapon.step(seconds, horde, player.x, player.y, width / 2, height / 2);
+    if (shot.fired) audio.play('shoot');
+    for (const hit of shot.hits) {
+      this.view.hit(hit, settings.numbers);
+      audio.play(hit.killed ? 'kill' : 'hit');
+      if (hit.killed) {
+        this.kills++;
+        this.gems.drop(hit.enemyX, hit.enemyY, hit.type.xp);
+      }
+    }
+    const gained = this.gems.step(seconds, player.x, player.y);
+    if (gained > 0) audio.play(this.experience.add(gained) ? 'level' : 'gem');
 
     this.sprite.setPosition(Math.round(player.x), Math.round(player.y)).setDepth(player.y);
     if (x !== 0) this.sprite.setFlipX(x < 0);
@@ -77,10 +108,12 @@ export class GameScene extends Phaser.Scene {
     }
     this.floor.setTilePosition(Math.round(player.x), Math.round(player.y));
     this.enemies.draw(player.x);
+    this.view.draw(this.weapon.bolts, this.gems.gems);
 
     if (player.dead) {
       this.scene.stop('HUD');
-      this.scene.start('Results', { seconds: this.elapsed });
+      audio.play('death');
+      this.scene.start('Results', { seconds: this.elapsed, level: this.experience.level, kills: this.kills });
     }
   }
 }

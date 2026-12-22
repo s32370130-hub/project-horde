@@ -127,6 +127,31 @@ export const impactFrames: Frame[] = [2, 4, 6, 7].map((radius, step) => {
   return toFrame(grid);
 });
 
+// ---- XP gems, 7x9: small, medium, merged ----
+const gem = (light: string, mid: string, dark: string): Frame =>
+  outline([
+    '.......',
+    `...${light}...`,
+    `..${light}${light}${mid}..`,
+    `.${light}${light}${mid}${mid}${mid}.`,
+    `.${mid}${mid}${mid}${mid}${dark}.`,
+    `..${mid}${mid}${dark}..`,
+    `...${dark}...`,
+    '.......',
+    '.......',
+  ], 'k');
+export const gemFrames: Frame[] = [gem('x', 'y', 'z'), gem('e', 'T', 'u'), gem('G', 'g', 'l')];
+
+// ---- Damage digits 0-9, 5x7 with a dark edge ----
+const DIGITS = [
+  '111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001',
+  '111100111001111', '111100111101111', '111001001001001', '111101111101111', '111101111001111',
+];
+export const digitFrames: Frame[] = DIGITS.map((bits) => {
+  const rows = [0, 1, 2, 3, 4].map((y) => [...bits.slice(y * 3, y * 3 + 3)].map((b) => (b === '1' ? 'w' : '.')).join(''));
+  return outline(place(5, 7, [[rows, 1, 1]]), 'k');
+});
+
 // ---- Floor: wet cobblestones, 64x64, repeats without seams ----
 export const floorFrame: Frame = (() => {
   const grid = blank(64, 64);
@@ -157,4 +182,6 @@ export const SHEETS: Record<string, Frame[]> = {
   bolt: boltFrames,
   impact: impactFrames,
   floor: [floorFrame],
+  gem: gemFrames,
+  digits: digitFrames,
 };

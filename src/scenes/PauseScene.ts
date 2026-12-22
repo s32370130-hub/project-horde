@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { UI } from '../config/game';
 import { resumeGame } from '../managers/pauseManager';
 import { createButton } from '../ui/button';
+import { settings, toggleSetting, type SettingName } from '../utils/settings';
 import { onResize } from '../ui/layout';
 
 export class PauseScene extends Phaser.Scene {
@@ -18,6 +19,15 @@ export class PauseScene extends Phaser.Scene {
       this.scene.stop('HUD');
       this.scene.start('Menu');
     });
+    const options: Array<[SettingName, string]> = [['sound', 'Sound'], ['shake', 'Shake'], ['numbers', 'Numbers']];
+    const toggles = options.map(([name, label]) => {
+      const text = (): string => `${label} ${settings[name] ? 'on' : 'off'}`;
+      const button = createButton(this, text(), () => {
+        toggleSetting(name);
+        (button.list[1] as Phaser.GameObjects.Text).setText(text());
+      }, 108, 13);
+      return button;
+    });
     this.input.keyboard!.on('keydown-ESC', resume);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard!.off('keydown-ESC', resume));
 
@@ -27,6 +37,7 @@ export class PauseScene extends Phaser.Scene {
       title.setPosition(w / 2, h * 0.3);
       resumeButton.setPosition(w / 2, h * 0.5);
       quit.setPosition(w / 2, h * 0.5 + 64);
+      toggles.forEach((button, i) => button.setPosition(w / 2 + (i - 1) * 114, h * 0.5 + 128));
     });
   }
 }

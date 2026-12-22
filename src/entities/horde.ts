@@ -1,4 +1,4 @@
-import { SPAWN } from '../config/balance';
+import { EFFECTS, SPAWN } from '../config/balance';
 import { ENEMIES, type EnemyType } from '../data/enemies';
 import { SpatialGrid } from '../utils/spatialGrid';
 
@@ -7,11 +7,14 @@ export interface Enemy {
   type: EnemyType;
   x: number;
   y: number;
+  health: number;
+  /** Seconds left of the white hit flash. */
+  flash: number;
 }
 
 /** Enemy rules only: no drawing here. Slots are reused instead of created anew. */
 export class Horde {
-  readonly enemies: Enemy[] = Array.from({ length: SPAWN.cap }, () => ({ active: false, type: ENEMIES.swarmer, x: 0, y: 0 }));
+  readonly enemies: Enemy[] = Array.from({ length: SPAWN.cap }, () => ({ active: false, type: ENEMIES.swarmer, x: 0, y: 0, health: 0, flash: 0 }));
   count = 0;
   private spawnTimer = 0;
   private readonly grid = new SpatialGrid(SPAWN.cap, 24);
@@ -32,6 +35,7 @@ export class Horde {
     for (let i = 0; i < this.enemies.length; i++) {
       const enemy = this.enemies[i];
       if (!enemy.active) continue;
+      enemy.flash = Math.max(0, enemy.flash - seconds);
       let dx = px - enemy.x;
       let dy = py - enemy.y;
       if (Math.abs(dx) > halfW + SPAWN.leash || Math.abs(dy) > halfH + SPAWN.leash) {
@@ -53,11 +57,26 @@ export class Horde {
     return damage;
   }
 
+  /** Hurts and pushes an enemy. Returns true if it died. */
+  damage(enemy: Enemy, amount: number, pushX: number, pushY: number): boolean {
+    if (!enemy.active) return false;
+    enemy.health -= amount;
+    enemy.flash = EFFECTS.flashSeconds;
+    enemy.x += pushX * enemy.type.knockback;
+    enemy.y += pushY * enemy.type.knockback;
+    if (enemy.health > 0) return false;
+    enemy.active = false;
+    this.count--;
+    return true;
+  }
+
   private spawn(px: number, py: number, halfW: number, halfH: number): void {
     const enemy = this.enemies.find((e) => !e.active);
     if (!enemy) return;
     enemy.active = true;
     enemy.type = this.random() < SPAWN.walkerShare ? ENEMIES.walker : ENEMIES.swarmer;
+    enemy.health = enemy.type.health;
+    enemy.flash = 0;
     this.moveToEdge(enemy, px, py, halfW, halfH);
     this.count++;
   }

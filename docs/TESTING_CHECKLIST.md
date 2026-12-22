@@ -24,6 +24,12 @@ Passed on 2026-12-22 (reported by the tester).
 - [ ] Touching one lowers health, with a flash and shake
 - [ ] At zero health the results screen appears; "Try again" starts clean
 
+## Phase 3 step 3 on the Redmi Note 13
+- [ ] Bolt fires by itself at the nearest creature
+- [ ] Hits flash and show numbers; defeated creatures melt
+- [ ] Gems drop, fly to you when close and fill the blue bar; level goes up
+- [ ] Sounds are heard and not annoying; the three pause switches work
+
 ## Controls and screens
 - [ ] Joystick works with either thumb, releases cleanly
 - [ ] Keyboard works

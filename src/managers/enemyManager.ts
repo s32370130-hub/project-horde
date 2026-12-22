@@ -21,6 +21,8 @@ export class EnemyManager {
       if (!sprite.visible || sprite.anims.currentAnim?.key !== enemy.type.id) {
         sprite.setVisible(true).play({ key: enemy.type.id, startFrame: i % 4 });
       }
+      if (enemy.flash > 0) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+      else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
       sprite.setPosition(Math.round(enemy.x), Math.round(enemy.y)).setFlipX(playerX < enemy.x).setDepth(enemy.y);
     });
   }

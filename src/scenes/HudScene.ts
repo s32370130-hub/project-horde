@@ -11,6 +11,7 @@ export class HudScene extends Phaser.Scene {
   private stats!: Phaser.GameObjects.Text;
   private timer!: Phaser.GameObjects.Text;
   private health!: Phaser.GameObjects.Rectangle;
+  private xp!: Phaser.GameObjects.Rectangle;
   private nextUpdate = 0;
 
   constructor() { super('HUD'); }
@@ -20,7 +21,9 @@ export class HudScene extends Phaser.Scene {
     const style = { fontFamily: UI.font, color: UI.text, stroke: '#0b0d17', strokeThickness: 3 };
     const back = this.add.rectangle(8, 8, 124, 14, 0x0b0d17).setOrigin(0).setStrokeStyle(1, 0xf4ecd8);
     this.health = this.add.rectangle(back.x + 2, back.y + 2, 120, 10, 0xd9485f).setOrigin(0);
-    this.stats = this.add.text(8, 28, '', { ...style, fontSize: '12px' });
+    const xpBack = this.add.rectangle(8, 25, 124, 8, 0x0b0d17).setOrigin(0).setStrokeStyle(1, 0xf4ecd8);
+    this.xp = this.add.rectangle(xpBack.x + 2, xpBack.y + 2, 120, 4, 0x3fb8e8).setOrigin(0).setScale(0, 1);
+    this.stats = this.add.text(8, 38, '', { ...style, fontSize: '12px' });
     this.timer = this.add.text(0, 8, '', { ...style, fontSize: '18px' }).setOrigin(0.5, 0);
     const pause = createButton(this, 'II', () => pauseGame(this.game), 48);
     onResize(this, (w) => {
@@ -33,9 +36,10 @@ export class HudScene extends Phaser.Scene {
     const game = this.scene.get('Game') as GameScene;
     if (!game.player) return;
     this.health.setScale(game.player.health / PLAYER.health, 1);
+    this.xp.setScale(game.experience.progress, 1);
     if (time < this.nextUpdate) return;
     this.nextUpdate = time + 250;
     this.timer.setText(formatTime(game.elapsed));
-    this.stats.setText(`FPS ${Math.round(this.game.loop.actualFps)}\nEnemies ${game.enemies.horde.count}`);
+    this.stats.setText(`Level ${game.experience.level}\nFPS ${Math.round(this.game.loop.actualFps)}\nEnemies ${game.enemies.horde.count}`);
   }
 }

@@ -1,4 +1,11 @@
 # Changelog
+## 2026-12-22: Phase 3 step 3, combat (awaiting phone test)
+- Step 2 passed the phone test.
+- W02 bolt at the nearest enemy, enemy health, knockback, hit flash, death animation, damage numbers (max 30), synthesised sounds, XP gems (merge above 250), XP bar and level counter, kills on results.
+- Sound, shake and damage-number switches in the pause menu, saved on the device.
+- Level-up cards are Phase 4: levelling currently changes only the counter.
+- Tuning: enemy waves now grow every 40 s instead of 20 s.
+
 ## 2026-12-22: Phase 3 step 2, movement and enemies (awaiting phone test)
 - Art approved, without the light outline on the player.
 - Following camera, endless floor, swarmers and walkers that spawn off screen and chase, separation, cap of 200, health, 0.5 s invulnerability, death and results screen.

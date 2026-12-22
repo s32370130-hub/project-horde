@@ -7,9 +7,10 @@ export function createButton(
   label: string,
   onPress: () => void,
   width: number = UI.buttonWidth,
+  fontSize = 18,
 ): Phaser.GameObjects.Container {
   const box = scene.add.rectangle(0, 0, width, UI.buttonHeight, UI.panel).setStrokeStyle(2, UI.accent);
-  const text = scene.add.text(0, 0, label, { fontFamily: UI.font, fontSize: '18px', color: UI.text }).setOrigin(0.5);
+  const text = scene.add.text(0, 0, label, { fontFamily: UI.font, fontSize: `${fontSize}px`, color: UI.text }).setOrigin(0.5);
   let pressed = false;
   box.setInteractive({ useHandCursor: true })
     .on('pointerdown', () => { pressed = true; box.setFillStyle(0x333b66); })
