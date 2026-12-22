@@ -5,8 +5,10 @@ These are OUR rules (proposed), not claims about the reference. All numbers are 
 Health 100, move speed 100%, damage, cooldown, area, projectile speed, duration, amount, pickup range, luck, armor, XP gain.
 
 ## Damage
-`final = max(1, round(base x level bonus x damage stat) - armor)`
-Critical hits: off unless you approve them.
+Damage to enemies: `max(1, round(base x level bonus x damage stat))`
+Damage to the player: `max(1, enemy damage - armor)`
+Armor reduces only damage the player takes (approved 2026-12-22).
+Critical hits: none for now (approved 2026-12-22).
 After being hit: 0.5 s of invulnerability, a flash and a small shake. Contact damage is checked per enemy.
 Knockback: per weapon; heavy enemies resist, bosses ignore it.
 

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { createArtTextures } from '../art/textures';
 
 /** Prepares all images before play. Art is drawn by code. */
 export class PreloadScene extends Phaser.Scene {
@@ -18,6 +19,7 @@ export class PreloadScene extends Phaser.Scene {
     g.generateTexture('test-floor', 32, 32);
 
     g.destroy();
+    createArtTextures(this);
     this.scene.start('Menu');
   }
 }

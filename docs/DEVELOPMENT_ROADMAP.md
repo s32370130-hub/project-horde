@@ -6,7 +6,7 @@ Each phase ends with something you test on your phone and approve. Sizes are rou
 | 1 Planning | These documents approved | Read and decide | 1-2 |
 | 2 Foundation | Project, scaling, input, scenes, online test link | Move a box with your thumb | 2-3 |
 | 3 Core | Movement, camera, enemies, one weapon, gems, stress test | Survive a horde | 4-6 |
-| 4 Progression | Level up, weapons, passives, evolution, boss | The full vertical slice | 6-8 |
+| 4 Progression | Level up, weapons, passives, evolution, beacons, boss | The full vertical slice | 6-8 |
 | 5 Content | Characters, stages, enemies, weapons | Variety | 8-12 |
 | 6 Presentation | Art, menus, sound, effects | Looks and sounds finished | 8-12 |
 | 7 Meta | Unlocks, achievements, saving | Progress stays | 3-5 |

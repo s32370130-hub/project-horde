@@ -14,10 +14,15 @@ export class MenuScene extends Phaser.Scene {
       this.scene.start('Game');
     });
 
+    const art = createButton(this, 'Art sample', () => {
+      this.scene.start('Art');
+    });
+
     onResize(this, (w, h) => {
       title.setPosition(w / 2, h * 0.3);
       note.setPosition(w / 2, h * 0.3 + 44);
-      play.setPosition(w / 2, h * 0.65);
+      play.setPosition(w / 2, h * 0.62);
+      art.setPosition(w / 2, h * 0.62 + 64);
     });
   }
 }

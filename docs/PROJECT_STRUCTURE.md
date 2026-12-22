@@ -6,6 +6,7 @@ project/
   src/
     main.ts
     config/             game and balance settings
+    art/                palette and code-drawn sprites
     scenes/
     managers/           player, enemy, weapon, projectile, xp,
                         upgrade, stage, boss, audio, save, assets, scale, input, pause

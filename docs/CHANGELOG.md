@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-22: Phase 3 step 1, art sample (awaiting approval)
+- Approved: Phase 3 plan; armor protects the player only; no critical hits for now; beacons in Phase 4.
+- Code-made samples: lamplighter, swarmer, walker, floor, bolt, hit flash and death; "Art sample" screen.
+
 ## 2026-12-22: Phase 2 complete
 - Passed on the Redmi Note 13: all checks good, 60 FPS with the test box (not a stress test).
 - Published with GitHub Pages.

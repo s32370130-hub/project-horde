@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { VIEW } from './config/game';
+import { ArtScene } from './scenes/ArtScene';
 import { watchAppSwitching } from './managers/pauseManager';
 import { watchScreenSize } from './managers/scaleManager';
 import { BootScene } from './scenes/BootScene';
@@ -18,7 +19,7 @@ const game = new Phaser.Game({
   pixelArt: true,
   scale: { mode: Phaser.Scale.NONE, width: 360, height: 640 },
   physics: { default: 'arcade' },
-  scene: [BootScene, PreloadScene, MenuScene, GameScene, HudScene, PauseScene],
+  scene: [BootScene, PreloadScene, MenuScene, GameScene, HudScene, PauseScene, ArtScene],
 });
 
 game.events.once(Phaser.Core.Events.READY, () => {
