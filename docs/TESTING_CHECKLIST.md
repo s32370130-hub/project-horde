@@ -39,6 +39,13 @@ Passed on 2026-12-22 (reported by the tester).
 - [ ] A chosen upgrade is noticeable; reroll works once per run
 - [ ] No card gets picked by accident while steering
 
+## Full game on the Redmi Note 13 (2026-12-23 build)
+- [ ] A run from character select to victory or defeat
+- [ ] Level-up cards, chests, at least one evolution, beacons, boss
+- [ ] Coins, a shop purchase and an unlock survive closing the browser
+- [ ] Music and sounds acceptable; FPS stays at 45 or more late in a run
+- [ ] Export a save, then import it
+
 ## Controls and screens
 - [ ] Joystick works with either thumb, releases cleanly
 - [ ] Keyboard works

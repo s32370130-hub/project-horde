@@ -20,7 +20,11 @@ Replaces the original request for Phaser 3. Pin an exact version and check its d
 | Losing saves | Versioned save, safe load, export/import |
 | Balance | Data files + automated test runs |
 
-## Design
+## As built (2026-12-23)
+`src/data` content; `src/entities` all rules (`World` owns one run); `src/scenes` and `src/managers/worldView.ts` drawing and UI; `saveManager` progress.
+Arcade Physics is not used: a spatial grid and distance checks do all collision. World reports sounds and effects as a list of events.
+
+## Design (original plan)
 - **Scenes:** Boot, Preload, Menu, CharacterSelect, Game, HUD, LevelUp, Pause, Results.
 - **Managers**, each owning one job: player, enemy, weapon, projectile, experience, upgrade, stage, boss, audio, save.
 - They talk through typed events, so changing one does not break others.

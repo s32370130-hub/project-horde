@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PALETTE } from '../src/art/palette';
-import { SHEETS } from '../src/art/sprites';
+import { SHEETS } from '../src/art/sheets';
 
 describe('art rules', () => {
   it('stays within the 32-colour palette', () => {

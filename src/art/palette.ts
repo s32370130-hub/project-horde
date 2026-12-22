@@ -14,6 +14,8 @@ export const PALETTE: Record<string, string> = {
   i: '#1a1030', I: '#2e1d52', j: '#46307a',
   r: '#8a67c9', // rim
   e: '#d9fff2', // eyes
+  // warning (enemy attacks only) and nature
+  m: '#ff3d6e', M: '#a8234a', n: '#7fd37f', N: '#3c7a4a',
   // bolt
   w: '#ffffff', x: '#9ff3ff', y: '#3fb8e8', z: '#2463b0',
 };

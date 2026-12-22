@@ -172,9 +172,22 @@ export const floorFrame: Frame = (() => {
   return toFrame(grid);
 })();
 
+// ---- Two more floors, 64x64 ----
+const tile = (colour: (x: number, y: number) => string): Frame =>
+  toFrame(blank(64, 64).map((row, y) => row.map((_, x) => colour(x, y))));
+export const planksFrame: Frame = tile((x, y) => {
+  if (y % 12 === 0 || (x + Math.floor(y / 12) * 23) % 64 === 0) return 'k';
+  if ((x * 7 + y * 31) % 331 === 0) return 'c';
+  return Math.floor(y / 12) % 2 ? 'b' : 'a';
+});
+export const tilesFrame: Frame = tile((x, y) => {
+  if (x % 32 === 0 || y % 32 === 0) return 'k';
+  if (Math.abs((x % 32) - 16) + Math.abs((y % 32) - 16) === 8) return 'c';
+  return (Math.floor(x / 32) + Math.floor(y / 32)) % 2 ? 'a' : 'i';
+});
+
 /** Every animation, by texture name. */
-export const SHEETS: Record<string, Frame[]> = {
-  player: playerFrames,
+export const BASE_SHEETS: Record<string, Frame[]> = {
   swarmer: swarmerFrames,
   walker: walkerFrames,
   'swarmer-death': swarmerDeath,
@@ -182,6 +195,8 @@ export const SHEETS: Record<string, Frame[]> = {
   bolt: boltFrames,
   impact: impactFrames,
   floor: [floorFrame],
+  planks: [planksFrame],
+  tiles: [tilesFrame],
   gem: gemFrames,
   digits: digitFrames,
 };

@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { PALETTE } from './palette';
-import { SHEETS } from './sprites';
+import { SHEETS } from './sheets';
 
 export const DIGIT_FONT = 'digit-font';
 
@@ -24,7 +24,7 @@ export function createArtTextures(scene: Phaser.Scene): void {
     });
     texture.refresh();
     // Gems and digits are picked frame by frame, not animated.
-    if (name === 'gem' || name === 'digits') continue;
+    if (name === 'gem' || name === 'digits' || name === 'beacon' || name.startsWith('icon-')) continue;
 
     const death = name.endsWith('-death') || name === 'impact';
     scene.anims.create({

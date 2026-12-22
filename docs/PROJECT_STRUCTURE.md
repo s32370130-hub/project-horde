@@ -19,3 +19,6 @@ project/
   tools/                art and sound scripts
 ```
 Rule: one job per file; aim under about 300 lines.
+
+## Actual layout (2026-12-23)
+src/{config, data, entities, art, managers, scenes, ui, utils}; tests/ (simulation, meta, art, foundation).

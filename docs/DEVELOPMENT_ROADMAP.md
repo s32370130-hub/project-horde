@@ -20,3 +20,12 @@ Basic hit feedback and simple sounds go in from Phase 3, because feel cannot be 
 1. A free GitHub account and an empty repository, connected to this chat.
 2. Package installs allowed in your Claude network settings (currently off), then a new chat.
 3. GitHub Pages, so you get a link to play on your phone.
+
+## Status 2026-12-23
+Phases 1-3 passed on the phone. Phases 4, 5 and 7 are built and tested by machine, not yet on the phone. Phases 6, 8 and 9 are partly done.
+Remaining:
+1. Phone test of complete runs; balance from real play.
+2. Richer art: directional and attack animations, more distinct stage scenery and props.
+3. Better music (more than one loop) or licensed tracks.
+4. Final title, lore text and names.
+5. Install-to-home-screen and offline play (not in the original plan; needs approval).

@@ -66,5 +66,14 @@ Touch: floating joystick wherever your thumb lands. Keyboard: WASD or arrows, Es
 6. Art: simple pixel art made with code; artist or asset packs may be considered later.
 7. Screen: both orientations, portrait tuned first.
 
+## 10b. Choices made during the 2026-12-23 build (owner may change any)
+- Names of characters, weapons, passives, evolutions, stages, enemies and bosses are working names, not checked against other games.
+- Unlock conditions, prices and all numbers are first values.
+- Twin Flame (extra projectile) has 2 levels, not 5.
+- Luck gives more coin drops and a chance of a fourth card.
+- Small additions not in the earlier design: rare food drop that heals 30.
+- Music is a short original loop written in code. Art Direction asks for approval of music: please give or refuse it.
+- New art was not shown for approval first, at the owner's request to build without stopping.
+
 ## 11. Still open
 Game title, detailed lore, character and weapon names, critical hits. Test phone: Redmi Note 13.

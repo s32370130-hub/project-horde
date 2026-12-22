@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { UI } from '../config/game';
-import { ITEMS, REST_HEAL, type UpgradeId } from '../data/upgrades';
+import { REST_HEAL, itemById, type UpgradeId } from '../data/upgrades';
 import { createButton } from '../ui/button';
+import { cardText, recipe } from '../ui/describe';
 import { onResize } from '../ui/layout';
 import type { GameScene } from './GameScene';
 
@@ -13,22 +14,21 @@ export class LevelUpScene extends Phaser.Scene {
   constructor() { super('LevelUp'); }
 
   create(): void {
-    const run = this.scene.get('Game') as GameScene;
-    const build = run.build;
-    this.offers = build.offers(run.random);
+    const world = (this.scene.get('Game') as GameScene).world;
+    const build = world.build;
+    this.offers = build.offers(world.random);
     this.readyAt = performance.now() + 450;
 
     const style = { fontFamily: UI.font, color: UI.text, align: 'center' };
-    const shade = this.add.rectangle(0, 0, 1, 1, 0x000000, 0.75).setOrigin(0).setInteractive();
+    const shade = this.add.rectangle(0, 0, 1, 1, 0x000000, 0.78).setOrigin(0).setInteractive();
     const title = this.add.text(0, 0, 'Level up!', { ...style, fontSize: '24px' }).setOrigin(0.5);
 
     // A short delay, so a thumb that was steering cannot pick a card by accident.
     const choose = (index: number): void => {
       const id = this.offers[index];
       if (!id || performance.now() < this.readyAt) return;
-      build.take(id);
-      if (id === 'rest') run.player.heal(REST_HEAL);
-      if (run.experience.level - 1 > build.choicesMade) {
+      world.choose(id);
+      if (world.pendingChoices > 0) {
         this.scene.restart();
         return;
       }
@@ -36,33 +36,39 @@ export class LevelUpScene extends Phaser.Scene {
       this.scene.resume('Game');
     };
 
-    let cards: Array<{ box: Phaser.GameObjects.Rectangle; name: Phaser.GameObjects.Text; text: Phaser.GameObjects.Text }> = [];
-    let layoutCards = (): void => {};
+    let cards: Array<{ box: Phaser.GameObjects.Rectangle; name: Phaser.GameObjects.Text; text: Phaser.GameObjects.Text; icon: Phaser.GameObjects.Image }> = [];
+    let place = (): void => {};
     const drawCards = (): void => {
-      cards.forEach((c) => { c.box.destroy(); c.name.destroy(); c.text.destroy(); });
+      cards.forEach((c) => { c.box.destroy(); c.name.destroy(); c.text.destroy(); c.icon.destroy(); });
       cards = this.offers.map((id, index) => {
-        const item = ITEMS.find((i) => i.id === id);
-        const level = item ? build.levels[item.id] : 0;
         const box = this.add.rectangle(0, 0, 10, 10, UI.panel).setStrokeStyle(2, UI.accent).setInteractive();
         let pressed = false;
         box.on('pointerdown', () => { pressed = true; })
           .on('pointerout', () => { pressed = false; })
           .on('pointerup', () => { if (pressed) choose(index); pressed = false; });
-        const heading = item ? `${item.name}\n${level === 0 ? 'New' : `Level ${level + 1}`} ${item.kind}` : 'Rest';
-        const name = this.add.text(0, 0, heading, { ...style, fontSize: '15px' }).setOrigin(0.5);
-        const body = item ? item.levels[level] : `Restore ${REST_HEAL} health`;
-        const text = this.add.text(0, 0, body, { ...style, fontSize: '13px', color: '#9ff3ff' }).setOrigin(0.5);
-        return { box, name, text };
+        let heading = 'Rest';
+        let body = `Restore ${REST_HEAL} health`;
+        if (id !== 'rest') {
+          const item = itemById(id);
+          const level = build.level(id);
+          heading = `${item.name}\n${level === 0 ? 'New' : `Level ${level + 1}`} ${item.kind}`;
+          body = [cardText(id, level), recipe(id)].filter(Boolean).join('\n');
+        }
+        const name = this.add.text(0, 0, heading, { ...style, fontSize: '14px' }).setOrigin(0.5, 0);
+        const text = this.add.text(0, 0, body, { ...style, fontSize: '12px', color: '#9ff3ff' }).setOrigin(0.5, 0);
+        const icon = this.add.image(0, 0, id === 'rest' ? 'food' : `icon-${id}`, 0).setScale(2);
+        return { box, name, text, icon };
       });
     };
 
-    const reroll = createButton(this, 'Reroll (1)', () => {
+    const reroll = createButton(this, `Reroll (${build.rerolls})`, () => {
       if (build.rerolls < 1 || performance.now() < this.readyAt) return;
       build.rerolls--;
-      this.offers = build.offers(run.random, this.offers);
+      this.offers = build.offers(world.random, this.offers);
       drawCards();
-      layoutCards();
-      reroll.setVisible(false);
+      place();
+      (reroll.list[1] as Phaser.GameObjects.Text).setText(`Reroll (${build.rerolls})`);
+      reroll.setVisible(build.rerolls > 0);
     }, 160);
     // Shown only when a reroll is left and could change something.
     reroll.setVisible(build.rerolls > 0 && build.available().length > 3);
@@ -71,25 +77,30 @@ export class LevelUpScene extends Phaser.Scene {
     onResize(this, (w, h) => {
       shade.setSize(w, h);
       shade.input!.hitArea.setSize(w, h);
-      layoutCards = () => {
+      place = () => {
         const wide = w > h;
-        const width = wide ? Math.min(220, (w - 40) / 3) : Math.min(320, w - 32);
-        const height = wide ? 140 : 92;
+        const n = cards.length;
+        const width = wide ? Math.min(210, (w - 16) / n - 8) : Math.min(320, w - 32);
+        const height = wide ? 182 : 104;
+        const top = wide ? 72 : Math.max(120, h * 0.5 - (n * (height + 8)) / 2 - 24);
         cards.forEach((card, i) => {
-          const x = wide ? w / 2 + (i - (cards.length - 1) / 2) * (width + 10) : w / 2;
-          const y = wide ? h * 0.5 : h * 0.3 + i * (height + 12);
-          card.box.setPosition(x, y).setSize(width, height);
+          const x = wide ? w / 2 + (i - (n - 1) / 2) * (width + 8) : w / 2;
+          const y = wide ? top : top + i * (height + 8);
+          card.box.setPosition(x, y + height / 2).setSize(width, height);
           card.box.input!.hitArea.setSize(width, height);
-          card.name.setPosition(x, y - 18).setWordWrapWidth(width - 12);
-          card.text.setPosition(x, y + 24).setWordWrapWidth(width - 12);
+          // Portrait cards put the icon on the left; landscape ones on top.
+          const side = wide ? 0 : 40;
+          card.icon.setPosition(wide ? x : x - width / 2 + 24, wide ? y + 20 : y + height / 2);
+          card.name.setWordWrapWidth(width - 12 - side).setPosition(x + side / 2, y + (wide ? 38 : 8));
+          card.text.setWordWrapWidth(width - 12 - side).setPosition(x + side / 2, card.name.y + card.name.height + 6);
         });
-        title.setPosition(w / 2, wide ? 66 : h * 0.3 - 84);
-        reroll.setPosition(w / 2, wide ? h - 36 : h * 0.3 + 3 * (height + 12));
+        title.setPosition(w / 2, wide ? 50 : top - 28);
+        reroll.setPosition(w / 2, wide ? h - 36 : top + n * (height + 8) + 32);
       };
-      layoutCards();
+      place();
     });
 
-    const keys = ['keydown-ONE', 'keydown-TWO', 'keydown-THREE'];
+    const keys = ['keydown-ONE', 'keydown-TWO', 'keydown-THREE', 'keydown-FOUR'];
     keys.forEach((key, i) => this.input.keyboard!.on(key, () => choose(i)));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => keys.forEach((key) => this.input.keyboard!.off(key)));
   }

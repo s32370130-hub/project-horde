@@ -47,3 +47,11 @@ Weapon at level 8 + its paired passive (any level) + a chest opened after minute
 | 15 | Horde clears; boss. Beat it to win |
 
 Live enemy cap: start at 200 on phones, raise only if the frame rate holds. Off-screen enemies that fall far behind are moved to the screen edge. New spawns appear just outside the view.
+
+## As built 2026-12-23 (first values; the files in `src/data` are the reference)
+- Characters and start weapon: Wren (Cold Spark), Bram (Bell Glow), Tansy (Ferry Hook), Orrin (Post Lamp).
+- Stages: Sunken Quay (Tide Mother), Drowned Market (Lamp Eater), Bell Spire (Drowned Bell). Boss at 15:00; defeating it wins, even if you fall on the same instant.
+- Elites at 3:00, 7:00, 11:00 drop a chest. Enemy health grows 16% and damage 3.5% per minute.
+- Ember Trail and Post Lamp have no evolution (8 evolutions for 10 weapons). Twin Flame max level is 2.
+- Coins drop from enemies; food drops rarely and heals 30. "End run" keeps coins; runs under 60 s do not count towards run totals.
+- Permanent upgrades cost base price times next level and can be refunded in full.

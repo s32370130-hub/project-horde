@@ -14,9 +14,9 @@ export class ArtScene extends Phaser.Scene {
     const actor = (key: string, scale = 1) => this.add.sprite(0, 0, key, 0).setScale(scale).play(key);
 
     const bigLabel = label('Close up (3x)');
-    const big = [actor('player', 3), actor('swarmer', 3), actor('walker', 3)];
+    const big = [actor('hero-wren', 3), actor('swarmer', 3), actor('walker', 3)];
     const realLabel = label('Real size, in action');
-    const player = actor('player');
+    const player = actor('hero-wren');
     const walker = actor('walker');
     const crowd = Array.from({ length: 8 }, () => actor('swarmer'));
     const bolt = actor('bolt').setVisible(false);

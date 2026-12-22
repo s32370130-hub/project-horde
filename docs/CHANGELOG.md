@@ -1,4 +1,13 @@
 # Changelog
+## 2026-12-23: Version 1.0 content built in one pass (awaiting phone test)
+Approach changed by the owner: build continuously, no step-by-step approvals.
+- Rules moved into `World` (no drawing), so whole 15-minute runs can be simulated in tests.
+- 4 characters, 3 stages, 10 weapons, 10 passives, 8 evolutions, 15 enemy types, elites, chests, 3 bosses, beacons, victory.
+- Coins, 8 refundable permanent upgrades, 20 achievements with unlocks, versioned save with export/import.
+- Character and stage select, shop, awards, settings, help, pause build list, upgrade icons, code-written sound effects and music.
+- Stress test and art sample moved to Settings.
+- Phase 4 step 1 was never tested on the phone; the full-game test now covers it.
+
 ## 2026-12-22: Phase 4 step 1, level-up cards (awaiting phone test)
 - Approved: Phase 4 plan, item names, chest and beacon rules (see Game Mechanics).
 - Three cards on level up, one reroll per run, Cold Spark to level 8, Bright Oil, Quick Match, Wide Glass (levels 1-5). Owned items twice as likely; "Rest" heals when nothing is left.
