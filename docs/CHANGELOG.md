@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-22: Phase 2 complete
+- Passed on the Redmi Note 13: all checks good, 60 FPS with the test box (not a stress test).
+- Published with GitHub Pages.
+
 ## 2026-12-22: Phase 2 foundation (awaiting phone test)
 - Approved: Phase 2 start, Phaser 4, TypeScript. Test phone: Redmi Note 13.
 - Phaser 4.3.0, Vite 8.4.5, TypeScript 7.1.2, Vitest 5.1.2.

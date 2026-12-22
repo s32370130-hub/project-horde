@@ -2,12 +2,14 @@
 A feature is complete only when its boxes pass.
 
 ## Phase 2 on the Redmi Note 13
-- [ ] Link opens and "Play test" works
-- [ ] Box follows the thumb, left or right hand, and stops on release
-- [ ] Pause button works, also while the other thumb is steering
-- [ ] Rotating the phone keeps everything on screen
-- [ ] Switching apps pauses the game
-- [ ] Text is readable; note the FPS number
+- [x] Link opens and "Play test" works
+- [x] Box follows the thumb, left or right hand, and stops on release
+- [x] Pause button works, also while the other thumb is steering
+- [x] Rotating the phone keeps everything on screen
+- [x] Switching apps pauses the game
+- [x] Text is readable; FPS 60
+
+Passed on 2026-12-22 (reported by the tester).
 
 ## Every change
 - [ ] Builds with no errors
