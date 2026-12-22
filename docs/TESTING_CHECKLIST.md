@@ -19,20 +19,20 @@ Passed on 2026-12-22 (reported by the tester).
 - [ ] Saved in Git, CHANGELOG updated
 
 ## Phase 3 step 2 on the Redmi Note 13
-- [ ] Lamplighter walks and faces the right way; the camera follows
-- [ ] Creatures come from off screen and chase
-- [ ] Touching one lowers health, with a flash and shake
-- [ ] At zero health the results screen appears; "Try again" starts clean
+- [x] Lamplighter walks and faces the right way; the camera follows
+- [x] Creatures come from off screen and chase
+- [x] Touching one lowers health, with a flash and shake
+- [x] At zero health the results screen appears; "Try again" starts clean
 
 ## Phase 3 step 3 on the Redmi Note 13
-- [ ] Bolt fires by itself at the nearest creature
-- [ ] Hits flash and show numbers; defeated creatures melt
-- [ ] Gems drop, fly to you when close and fill the blue bar; level goes up
-- [ ] Sounds are heard and not annoying; the three pause switches work
+- [x] Bolt fires by itself at the nearest creature
+- [x] Hits flash and show numbers; defeated creatures melt
+- [x] Gems drop, fly to you when close and fill the blue bar; level goes up
+- [x] Sounds are heard and not annoying; the three pause switches work
 
 ## Phase 3 step 4 on the Redmi Note 13
-- [ ] Stress test run for one minute: FPS near 60, never below 45
-- [ ] Enemy damage feels right in normal play
+- [x] Stress test run for one minute: FPS near 60, never below 45
+- [x] Enemy damage feels right in normal play
 
 ## Controls and screens
 - [ ] Joystick works with either thumb, releases cleanly

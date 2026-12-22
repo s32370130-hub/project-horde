@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-22: Phase 3 complete
+- Stress test and new enemy damage passed on the Redmi Note 13 (tester: "all good"; lowest FPS figure not reported).
+
 ## 2026-12-22: Phase 3 step 4, stress test (awaiting phone test)
 - Step 3 passed the phone test; feedback: too easy.
 - Enemy damage raised: swarmer 5 to 7, walker 8 to 11.
