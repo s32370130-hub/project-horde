@@ -6,8 +6,8 @@ export class EnemyManager {
   readonly horde: Horde;
   private readonly sprites: Phaser.GameObjects.Sprite[];
 
-  constructor(scene: Phaser.Scene, random: () => number) {
-    this.horde = new Horde(random);
+  constructor(scene: Phaser.Scene, random: () => number, capacity?: number) {
+    this.horde = new Horde(random, capacity);
     this.sprites = this.horde.enemies.map(() => scene.add.sprite(0, 0, 'swarmer', 0).setVisible(false));
   }
 

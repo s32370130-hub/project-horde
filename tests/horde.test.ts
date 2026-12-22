@@ -40,3 +40,12 @@ describe('player', () => {
     expect(player.health).toBe(0);
   });
 });
+
+describe('stress fill', () => {
+  it('fills a larger horde without changing the normal cap', () => {
+    const horde = new Horde(createRandom(6), 300);
+    horde.fill(0, 0, 180, 360, true);
+    expect(horde.count).toBe(300);
+    expect(new Horde(createRandom(6)).enemies).toHaveLength(SPAWN.cap);
+  });
+});

@@ -47,3 +47,11 @@ export const EFFECTS = {
   maxDeaths: 40,
   flashSeconds: 0.08,
 };
+
+/** Performance test screen only; the real game keeps SPAWN.cap. */
+export const STRESS = {
+  enemies: 300,
+  gems: 250,
+  /** Ignore the first seconds (loading hiccups) when recording the lowest FPS. */
+  warmupSeconds: 3,
+};

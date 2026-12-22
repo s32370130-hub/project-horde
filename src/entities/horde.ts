@@ -14,12 +14,29 @@ export interface Enemy {
 
 /** Enemy rules only: no drawing here. Slots are reused instead of created anew. */
 export class Horde {
-  readonly enemies: Enemy[] = Array.from({ length: SPAWN.cap }, () => ({ active: false, type: ENEMIES.swarmer, x: 0, y: 0, health: 0, flash: 0 }));
+  readonly enemies: Enemy[];
   count = 0;
   private spawnTimer = 0;
-  private readonly grid = new SpatialGrid(SPAWN.cap, 24);
+  private readonly grid: SpatialGrid;
 
-  constructor(private readonly random: () => number) {}
+  constructor(private readonly random: () => number, capacity: number = SPAWN.cap) {
+    this.enemies = Array.from({ length: capacity }, () => ({ active: false, type: ENEMIES.swarmer, x: 0, y: 0, health: 0, flash: 0 }));
+    this.grid = new SpatialGrid(capacity, 24);
+  }
+
+  /** Stress test: fills every free slot, on screen or just outside it. */
+  fill(px: number, py: number, halfW: number, halfH: number, onScreen: boolean): void {
+    while (this.count < this.enemies.length) {
+      const before = this.count;
+      this.spawn(px, py, halfW, halfH);
+      if (this.count === before) return;
+    }
+    if (!onScreen) return;
+    for (const enemy of this.enemies) {
+      enemy.x = px + (this.random() * 2 - 1) * halfW;
+      enemy.y = py + (this.random() * 2 - 1) * halfH;
+    }
+  }
 
   /** Moves and spawns enemies. Returns the strongest contact damage this step. */
   step(seconds: number, elapsed: number, px: number, py: number, playerRadius: number, halfW: number, halfH: number): number {

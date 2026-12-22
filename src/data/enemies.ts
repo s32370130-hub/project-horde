@@ -11,6 +11,6 @@ export interface EnemyType {
 }
 
 export const ENEMIES: Record<EnemyType['id'], EnemyType> = {
-  swarmer: { id: 'swarmer', speed: 40, damage: 5, radius: 6, health: 8, xp: 1, knockback: 1 },
-  walker: { id: 'walker', speed: 28, damage: 8, radius: 8, health: 18, xp: 3, knockback: 0.5 },
+  swarmer: { id: 'swarmer', speed: 40, damage: 7, radius: 6, health: 8, xp: 1, knockback: 1 },
+  walker: { id: 'walker', speed: 28, damage: 11, radius: 8, health: 18, xp: 3, knockback: 0.5 },
 };

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { PLAYER } from '../config/balance';
+import { PLAYER, STRESS } from '../config/balance';
 import { Experience } from '../entities/experience';
 import { GemField } from '../entities/gems';
 import { PlayerState } from '../entities/playerState';
@@ -20,6 +20,7 @@ export class GameScene extends Phaser.Scene {
   elapsed = 0;
   experience!: Experience;
   kills = 0;
+  stress = false;
   private weapon!: Weapon;
   private gems!: GemField;
   private view!: CombatView;
@@ -29,7 +30,8 @@ export class GameScene extends Phaser.Scene {
 
   constructor() { super('Game'); }
 
-  create(): void {
+  create(data: { stress?: boolean }): void {
+    this.stress = data.stress === true;
     this.elapsed = 0;
     this.player = new PlayerState();
     this.experience = new Experience();
@@ -39,7 +41,17 @@ export class GameScene extends Phaser.Scene {
     // The floor stays on screen and scrolls its pattern, so the world never ends.
     this.floor = this.add.tileSprite(0, 0, 1, 1, 'floor', 0).setOrigin(0).setScrollFactor(0).setDepth(-1e9);
     this.sprite = this.add.sprite(0, 0, 'player', 0);
-    this.enemies = new EnemyManager(this, createRandom(Date.now()));
+    this.enemies = new EnemyManager(this, createRandom(Date.now()), this.stress ? STRESS.enemies : undefined);
+    if (this.stress) {
+      const { width, height } = this.scale;
+      this.enemies.horde.fill(0, 0, width / 2, height / 2, true);
+      // A ring of gems out of reach, so they stay on screen.
+      for (let i = 0; i < STRESS.gems; i++) {
+        const angle = (i / STRESS.gems) * Math.PI * 2;
+        const distance = 60 + (i % 5) * 22;
+        this.gems.drop(Math.cos(angle) * distance, Math.sin(angle) * distance, 1);
+      }
+    }
     this.view = new CombatView(this);
     this.controls = new InputManager(this);
     this.cameras.main.startFollow(this.sprite, true);
@@ -77,7 +89,8 @@ export class GameScene extends Phaser.Scene {
 
     const { width, height } = this.scale;
     const damage = this.enemies.horde.step(seconds, this.elapsed, player.x, player.y, PLAYER.radius, width / 2, height / 2);
-    if (damage > 0 && player.hit(damage)) {
+    // The player cannot be hurt during the stress test.
+    if (!this.stress && damage > 0 && player.hit(damage)) {
       audio.play('hurt');
       if (settings.shake) this.cameras.main.shake(120, 0.006);
       this.sprite.setTint(0xff6060);
@@ -85,6 +98,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     const horde = this.enemies.horde;
+    if (this.stress) horde.fill(player.x, player.y, width / 2, height / 2, false);
     const shot = this.weapon.step(seconds, horde, player.x, player.y, width / 2, height / 2);
     if (shot.fired) audio.play('shoot');
     for (const hit of shot.hits) {
@@ -98,7 +112,8 @@ export class GameScene extends Phaser.Scene {
     const gained = this.gems.step(seconds, player.x, player.y);
     if (gained > 0) audio.play(this.experience.add(gained) ? 'level' : 'gem');
 
-    this.sprite.setPosition(Math.round(player.x), Math.round(player.y)).setDepth(player.y);
+    // Always drawn above creatures, so the player is never lost in a crowd.
+    this.sprite.setPosition(Math.round(player.x), Math.round(player.y)).setDepth(5e7);
     if (x !== 0) this.sprite.setFlipX(x < 0);
     if (x !== 0 || y !== 0) {
       this.sprite.play('player', true);

@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-22: Phase 3 step 4, stress test (awaiting phone test)
+- Step 3 passed the phone test; feedback: too easy.
+- Enemy damage raised: swarmer 5 to 7, walker 8 to 11.
+- "Stress test" on the menu: 300 enemies and 250 gems, player cannot be hurt, shows current and lowest FPS. The normal cap stays 200.
+- The lamplighter is now drawn above creatures (art direction: player is most readable).
+
 ## 2026-12-22: Phase 3 step 3, combat (awaiting phone test)
 - Step 2 passed the phone test.
 - W02 bolt at the nearest enemy, enemy health, knockback, hit flash, death animation, damage numbers (max 30), synthesised sounds, XP gems (merge above 250), XP bar and level counter, kills on results.

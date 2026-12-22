@@ -11,7 +11,7 @@ export class ResultsScene extends Phaser.Scene {
     const style = { fontFamily: UI.font, color: UI.text, align: 'center' };
     const title = this.add.text(0, 0, 'You fell', { ...style, fontSize: '28px' }).setOrigin(0.5);
     const time = this.add.text(0, 0, `Survived ${formatTime(data.seconds)}\nLevel ${data.level}   Defeated ${data.kills}`, { ...style, fontSize: '16px' }).setOrigin(0.5);
-    const again = createButton(this, 'Try again', () => this.scene.start('Game'));
+    const again = createButton(this, 'Try again', () => this.scene.start('Game', { stress: false }));
     const menu = createButton(this, 'Menu', () => this.scene.start('Menu'));
     onResize(this, (w, h) => {
       title.setPosition(w / 2, h * 0.25);

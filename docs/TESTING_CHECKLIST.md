@@ -30,6 +30,10 @@ Passed on 2026-12-22 (reported by the tester).
 - [ ] Gems drop, fly to you when close and fill the blue bar; level goes up
 - [ ] Sounds are heard and not annoying; the three pause switches work
 
+## Phase 3 step 4 on the Redmi Note 13
+- [ ] Stress test run for one minute: FPS near 60, never below 45
+- [ ] Enemy damage feels right in normal play
+
 ## Controls and screens
 - [ ] Joystick works with either thumb, releases cleanly
 - [ ] Keyboard works
