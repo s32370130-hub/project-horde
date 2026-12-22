@@ -12,7 +12,7 @@ Why: stays sharp on phones, small files, and can be drawn and revised by script.
 - Animation: walk 4 frames, hit flash, death 3-4 frames.
 
 ## Readability, in order of brightness
-1. Player (light outline). 2. Enemy attacks (one reserved warning colour). 3. Pickups. 4. Enemies. 5. Floor (dark, low contrast).
+1. Player (no outline; approved 2026-12-22). 2. Enemy attacks (one reserved warning colour). 3. Pickups. 4. Enemies. 5. Floor (dark, low contrast).
 
 ## Effects and UI
 Each weapon has its own colour and shape. Particle and damage-number limits, with a setting to turn shake and numbers off.

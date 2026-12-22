@@ -1,26 +1,36 @@
 import Phaser from 'phaser';
-import { TEST_BOX } from '../config/game';
+import { PLAYER } from '../config/balance';
+import { PlayerState } from '../entities/playerState';
+import { EnemyManager } from '../managers/enemyManager';
 import { InputManager } from '../managers/inputManager';
 import { pauseGame } from '../managers/pauseManager';
 import { onResize } from '../ui/layout';
+import { createRandom } from '../utils/random';
 
-/** Phase 2: a box you can move. Real gameplay starts in Phase 3. */
 export class GameScene extends Phaser.Scene {
+  player!: PlayerState;
+  enemies!: EnemyManager;
+  /** Seconds survived; does not advance while paused. */
+  elapsed = 0;
   private controls!: InputManager;
-  private box!: Phaser.Physics.Arcade.Image;
+  private sprite!: Phaser.GameObjects.Sprite;
+  private floor!: Phaser.GameObjects.TileSprite;
 
   constructor() { super('Game'); }
 
   create(): void {
-    const floor = this.add.tileSprite(0, 0, 1, 1, 'test-floor').setOrigin(0);
-    this.box = this.physics.add.image(this.scale.width / 2, this.scale.height / 2, 'test-box');
-    this.box.setCollideWorldBounds(true);
+    this.elapsed = 0;
+    this.player = new PlayerState();
+    // The floor stays on screen and scrolls its pattern, so the world never ends.
+    this.floor = this.add.tileSprite(0, 0, 1, 1, 'floor', 0).setOrigin(0).setScrollFactor(0).setDepth(-1e9);
+    this.sprite = this.add.sprite(0, 0, 'player', 0);
+    this.enemies = new EnemyManager(this, createRandom(Date.now()));
     this.controls = new InputManager(this);
+    this.cameras.main.startFollow(this.sprite, true);
 
     onResize(this, (w, h) => {
-      floor.setSize(w, h);
-      this.physics.world.setBounds(0, 0, w, h);
-      this.box.setPosition(Phaser.Math.Clamp(this.box.x, 10, w - 10), Phaser.Math.Clamp(this.box.y, 10, h - 10));
+      this.cameras.main.setSize(w, h);
+      this.floor.setSize(w, h);
       this.controls.reset();
     });
 
@@ -39,8 +49,38 @@ export class GameScene extends Phaser.Scene {
     this.scene.bringToTop('HUD');
   }
 
-  update(): void {
+  update(_time: number, delta: number): void {
+    // Capped, so a stutter never teleports anything.
+    const seconds = Math.min(delta, 50) / 1000;
+    this.elapsed += seconds;
     const { x, y } = this.controls.direction;
-    this.box.setVelocity(x * TEST_BOX.speed, y * TEST_BOX.speed);
+    const player = this.player;
+    player.x += x * PLAYER.speed * seconds;
+    player.y += y * PLAYER.speed * seconds;
+    player.tick(seconds);
+
+    const { width, height } = this.scale;
+    const damage = this.enemies.horde.step(seconds, this.elapsed, player.x, player.y, PLAYER.radius, width / 2, height / 2);
+    if (damage > 0 && player.hit(damage)) {
+      this.cameras.main.shake(120, 0.006);
+      this.sprite.setTint(0xff6060);
+      this.time.delayedCall(120, () => this.sprite.clearTint());
+    }
+
+    this.sprite.setPosition(Math.round(player.x), Math.round(player.y)).setDepth(player.y);
+    if (x !== 0) this.sprite.setFlipX(x < 0);
+    if (x !== 0 || y !== 0) {
+      this.sprite.play('player', true);
+    } else {
+      this.sprite.stop();
+      this.sprite.setFrame(0);
+    }
+    this.floor.setTilePosition(Math.round(player.x), Math.round(player.y));
+    this.enemies.draw(player.x);
+
+    if (player.dead) {
+      this.scene.stop('HUD');
+      this.scene.start('Results', { seconds: this.elapsed });
+    }
   }
 }

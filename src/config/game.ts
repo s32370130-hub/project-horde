@@ -11,11 +11,6 @@ export const JOYSTICK = {
   deadZone: 0.15,
 };
 
-export const TEST_BOX = {
-  /** Game pixels per second. A Phase 2 test value, not game balance. */
-  speed: 120,
-};
-
 export const UI = {
   buttonWidth: 200,
   buttonHeight: 48,

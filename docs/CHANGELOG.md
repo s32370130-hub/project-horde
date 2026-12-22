@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-22: Phase 3 step 2, movement and enemies (awaiting phone test)
+- Art approved, without the light outline on the player.
+- Following camera, endless floor, swarmers and walkers that spawn off screen and chase, separation, cap of 200, health, 0.5 s invulnerability, death and results screen.
+- The test box is gone. No weapons yet (step 3).
+
 ## 2026-12-22: Phase 3 step 1, art sample (awaiting approval)
 - Approved: Phase 3 plan; armor protects the player only; no critical hits for now; beacons in Phase 4.
 - Code-made samples: lamplighter, swarmer, walker, floor, bolt, hit flash and death; "Art sample" screen.

@@ -18,6 +18,12 @@ Passed on 2026-12-22 (reported by the tester).
 - [ ] Tested on a real Android phone (by you; a desktop simulation is not enough)
 - [ ] Saved in Git, CHANGELOG updated
 
+## Phase 3 step 2 on the Redmi Note 13
+- [ ] Lamplighter walks and faces the right way; the camera follows
+- [ ] Creatures come from off screen and chase
+- [ ] Touching one lowers health, with a flash and shake
+- [ ] At zero health the results screen appears; "Try again" starts clean
+
 ## Controls and screens
 - [ ] Joystick works with either thumb, releases cleanly
 - [ ] Keyboard works

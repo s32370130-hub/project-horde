@@ -43,7 +43,7 @@ const legs: Frame[] = [
 
 export const playerFrames: Frame[] = legs.map((leg, i) => {
   const bob = i % 2 === 1 ? 1 : 0;
-  return outline(place(24, 32, [
+  return place(24, 32, [
     [pole, 19, 9 + bob],
     [lantern, 17, 5 + bob],
     [face, 6, 9 + bob],
@@ -51,7 +51,7 @@ export const playerFrames: Frame[] = legs.map((leg, i) => {
     [coat, 4, 13 + bob],
     [['ss'], 16, 19 + bob],
     [leg, 5, 22 + bob],
-  ]), 'O');
+  ]);
 });
 
 // ---- Swarmer: a small hopping ink blot, 16x16 ----

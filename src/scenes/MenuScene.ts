@@ -9,8 +9,8 @@ export class MenuScene extends Phaser.Scene {
   create(): void {
     const style = { fontFamily: UI.font, color: UI.text, align: 'center' };
     const title = this.add.text(0, 0, 'PROJECT HORDE', { ...style, fontSize: '28px' }).setOrigin(0.5);
-    const note = this.add.text(0, 0, 'Foundation test build\n(working codename)', { ...style, fontSize: '14px' }).setOrigin(0.5);
-    const play = createButton(this, 'Play test', () => {
+    const note = this.add.text(0, 0, 'Core gameplay test\n(working codename)', { ...style, fontSize: '14px' }).setOrigin(0.5);
+    const play = createButton(this, 'Play', () => {
       this.scene.start('Game');
     });
 

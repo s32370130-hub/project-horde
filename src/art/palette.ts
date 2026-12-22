@@ -4,7 +4,6 @@ export const PALETTE: Record<string, string> = {
   // floor
   a: '#111527', b: '#171c31', c: '#1e2440', d: '#262d4c',
   // lamplighter
-  O: '#fff4d0', // light outline, player only
   h: '#3a2a3f', H: '#5b3f55', // hat
   s: '#e8b48a', S: '#b9775f', // skin
   t: '#1f6f6a', T: '#2f9c8d', // coat
